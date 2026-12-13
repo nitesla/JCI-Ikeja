@@ -146,6 +146,9 @@ export default function HomePage() {
             <Link to="/newsletter" className="text-primary-foreground/80 hover:text-primary-foreground font-paragraph text-sm transition-colors">
               Newsletter
             </Link>
+            <Link to="/dues" className="text-primary-foreground/80 hover:text-primary-foreground font-paragraph text-sm transition-colors">
+              Annual Dues
+            </Link>
           </div>
         </div>
 
