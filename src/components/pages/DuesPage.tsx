@@ -69,13 +69,12 @@ export default function DuesPage() {
         submissionDate: new Date().toISOString()
       });
 
-      // Redirect to Wix Payments checkout
-      // Using Wix's standard checkout URL pattern
-      const checkoutUrl = `https://www.wix.com/checkout?amount=${formData.amount}&currency=NGN&description=JCI%20Ikeja%20Annual%20Dues%20${formData.membershipYear}&email=${encodeURIComponent(formData.email)}&name=${encodeURIComponent(formData.memberName)}`;
+      // Redirect to Paystack payment link with return URL
+      // The return URL will redirect back to the dues page after payment
+      const returnUrl = `${window.location.origin}/dues?payment_status=completed&member_id=${paymentRecord._id}`;
+      const paystackUrl = `https://paystack.shop/pay/jciikeja-annual-due?redirect_url=${encodeURIComponent(returnUrl)}`;
       
-      // For production, use the actual Wix Payments integration
-      // This would typically redirect to a Wix-hosted checkout page
-      window.location.href = checkoutUrl;
+      window.location.href = paystackUrl;
       
     } catch (error) {
       console.error('Error processing payment:', error);
@@ -609,10 +608,13 @@ export default function DuesPage() {
               <div className="mt-8 p-6 bg-softaccent rounded-lg">
                 <h3 className="font-heading text-lg text-foreground mb-3">Payment Information</h3>
                 <p className="font-paragraph text-sm text-foreground/80 mb-3">
-                  Clicking "Pay Annual Dues" will redirect you to our secure payment gateway. You can pay using credit/debit card, bank transfer, or mobile money.
+                  Clicking "Pay Annual Dues" will redirect you to Paystack, our secure payment processor. You can pay using credit/debit card, bank transfer, or mobile money.
                 </p>
                 <p className="font-paragraph text-sm text-foreground/80 mb-2">
                   <span className="font-bold">Amount Due:</span> ₦50,000
+                </p>
+                <p className="font-paragraph text-sm text-foreground/80 mb-2">
+                  <span className="font-bold">Payment Provider:</span> Paystack
                 </p>
                 <p className="font-paragraph text-sm text-foreground/80">
                   <span className="font-bold">Support:</span> For payment issues or questions, contact membership@jciikeja.org
