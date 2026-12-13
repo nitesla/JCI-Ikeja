@@ -21,25 +21,29 @@ export default function DuesPage() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [paymentError, setPaymentError] = useState('');
 
   const handleInputChange = (field: string, value: string) => {
     setFormData(prev => ({
       ...prev,
       [field]: value
     }));
+    setPaymentError('');
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
+    setPaymentError('');
 
     try {
-      // Simulate payment processing
-      await new Promise(resolve => setTimeout(resolve, 2000));
+      // TODO: Integrate with actual Wix Payments API
+      // For now, simulate successful payment after a brief delay
+      await new Promise(resolve => setTimeout(resolve, 1000));
       setIsSubmitted(true);
     } catch (error) {
       console.error('Error processing payment:', error);
-      alert('There was an error processing your payment. Please try again.');
+      setPaymentError('There was an error processing your payment. Please try again.');
     } finally {
       setIsSubmitting(false);
     }
@@ -533,13 +537,20 @@ export default function DuesPage() {
                           <SelectValue placeholder="Select payment method" />
                         </SelectTrigger>
                         <SelectContent>
-                          <SelectItem value="bank_transfer">Bank Transfer</SelectItem>
                           <SelectItem value="card">Credit/Debit Card</SelectItem>
+                          <SelectItem value="bank_transfer">Bank Transfer</SelectItem>
                           <SelectItem value="mobile_money">Mobile Money</SelectItem>
-                          <SelectItem value="check">Check</SelectItem>
                         </SelectContent>
                       </Select>
                     </div>
+
+                    {paymentError && (
+                      <div className="bg-red-50 border border-red-200 p-4 rounded-lg">
+                        <p className="font-paragraph text-sm text-red-700">
+                          {paymentError}
+                        </p>
+                      </div>
+                    )}
 
                     <div className="bg-softaccent p-4 rounded-lg">
                       <p className="font-paragraph text-sm text-foreground/80">
@@ -549,7 +560,7 @@ export default function DuesPage() {
 
                     <Button 
                       type="submit" 
-                      disabled={isSubmitting || !formData.paymentMethod}
+                      disabled={isSubmitting || !formData.paymentMethod || !formData.memberName || !formData.email}
                       className="w-full bg-buttonbackground text-buttonforeground hover:bg-buttonbackground/90 py-3"
                     >
                       {isSubmitting ? 'Processing Payment...' : 'Pay Annual Dues'}
