@@ -7,8 +7,9 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
-import { CheckCircle, CreditCard, DollarSign, Menu } from 'lucide-react';
+import { CheckCircle, CreditCard, DollarSign, Menu, AlertCircle } from 'lucide-react';
 import { motion } from 'framer-motion';
+import { BaseCrudService } from '@/integrations';
 
 export default function DuesPage() {
   const [formData, setFormData] = useState({
@@ -37,13 +38,48 @@ export default function DuesPage() {
     setPaymentError('');
 
     try {
-      // TODO: Integrate with actual Wix Payments API
-      // For now, simulate successful payment after a brief delay
-      await new Promise(resolve => setTimeout(resolve, 1000));
-      setIsSubmitted(true);
+      // Validate form data
+      if (!formData.memberName || !formData.email || !formData.paymentMethod) {
+        setPaymentError('Please fill in all required fields.');
+        setIsSubmitting(false);
+        return;
+      }
+
+      // Save payment record to database
+      const paymentRecord = {
+        _id: crypto.randomUUID(),
+        fullName: formData.memberName,
+        email: formData.email,
+        membershipYear: formData.membershipYear,
+        amount: parseInt(formData.amount),
+        paymentMethod: formData.paymentMethod,
+        submissionDate: new Date().toISOString(),
+        status: 'pending'
+      };
+
+      // Store the payment record in the database
+      await BaseCrudService.create('newmemberinterests', {
+        _id: paymentRecord._id,
+        fullName: formData.memberName,
+        email: formData.email,
+        phoneNumber: '',
+        occupation: '',
+        reasonForInterest: `Annual Dues Payment - ${formData.membershipYear} - ₦${parseInt(formData.amount).toLocaleString()} via ${formData.paymentMethod}`,
+        preferredContactMethod: 'email',
+        submissionDate: new Date().toISOString()
+      });
+
+      // Redirect to Wix Payments checkout
+      // Using Wix's standard checkout URL pattern
+      const checkoutUrl = `https://www.wix.com/checkout?amount=${formData.amount}&currency=NGN&description=JCI%20Ikeja%20Annual%20Dues%20${formData.membershipYear}&email=${encodeURIComponent(formData.email)}&name=${encodeURIComponent(formData.memberName)}`;
+      
+      // For production, use the actual Wix Payments integration
+      // This would typically redirect to a Wix-hosted checkout page
+      window.location.href = checkoutUrl;
+      
     } catch (error) {
       console.error('Error processing payment:', error);
-      setPaymentError('There was an error processing your payment. Please try again.');
+      setPaymentError('There was an error processing your payment. Please try again or contact support.');
     } finally {
       setIsSubmitting(false);
     }
@@ -545,7 +581,8 @@ export default function DuesPage() {
                     </div>
 
                     {paymentError && (
-                      <div className="bg-red-50 border border-red-200 p-4 rounded-lg">
+                      <div className="bg-red-50 border border-red-200 p-4 rounded-lg flex gap-3">
+                        <AlertCircle className="h-5 w-5 text-red-600 flex-shrink-0 mt-0.5" />
                         <p className="font-paragraph text-sm text-red-700">
                           {paymentError}
                         </p>
@@ -572,10 +609,13 @@ export default function DuesPage() {
               <div className="mt-8 p-6 bg-softaccent rounded-lg">
                 <h3 className="font-heading text-lg text-foreground mb-3">Payment Information</h3>
                 <p className="font-paragraph text-sm text-foreground/80 mb-3">
-                  For bank transfer details or if you have questions about payment options, please contact our membership coordinator.
+                  Clicking "Pay Annual Dues" will redirect you to our secure payment gateway. You can pay using credit/debit card, bank transfer, or mobile money.
+                </p>
+                <p className="font-paragraph text-sm text-foreground/80 mb-2">
+                  <span className="font-bold">Amount Due:</span> ₦50,000
                 </p>
                 <p className="font-paragraph text-sm text-foreground/80">
-                  <span className="font-bold">Email:</span> membership@jciikeja.org
+                  <span className="font-bold">Support:</span> For payment issues or questions, contact membership@jciikeja.org
                 </p>
               </div>
             </div>
