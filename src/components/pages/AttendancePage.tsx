@@ -59,6 +59,24 @@ export default function AttendancePage() {
         return;
       }
 
+      // Check for duplicate attendance in current month
+      const allAttendance = await BaseCrudService.getAll('generalassemblyattendance');
+      const currentMonthStart = new Date(currentDate.getFullYear(), currentDate.getMonth(), 1);
+      const currentMonthEnd = new Date(currentDate.getFullYear(), currentDate.getMonth() + 1, 0);
+
+      const isDuplicate = allAttendance.items.some(record => {
+        const recordEmail = record.email?.toLowerCase() === formData.email.toLowerCase();
+        const recordDate = new Date(record.attendanceDate || '');
+        const isCurrentMonth = recordDate >= currentMonthStart && recordDate <= currentMonthEnd;
+        return recordEmail && isCurrentMonth;
+      });
+
+      if (isDuplicate) {
+        setSubmissionError(`You have already recorded your attendance for ${currentMonth}. You can only record attendance once per month.`);
+        setIsSubmitting(false);
+        return;
+      }
+
       const attendanceRecord = {
         _id: crypto.randomUUID(),
         fullName: `${formData.firstName} ${formData.lastName}`,
