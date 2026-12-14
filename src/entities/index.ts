@@ -110,6 +110,10 @@ export interface NewMemberInterests {
   /** @wixFieldType text */
   fullName?: string;
   /** @wixFieldType text */
+  lastName?: string;
+  /** @wixFieldType text */
+  firstName?: string;
+  /** @wixFieldType text */
   email?: string;
   /** @wixFieldType text */
   phoneNumber?: string;

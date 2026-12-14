@@ -14,7 +14,8 @@ import Header from '@/components/Header';
 
 export default function JoinPage() {
   const [formData, setFormData] = useState({
-    fullName: '',
+    firstName: '',
+    lastName: '',
     email: '',
     phoneNumber: '',
     occupation: '',
@@ -23,6 +24,7 @@ export default function JoinPage() {
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [emailError, setEmailError] = useState('');
 
   const handleInputChange = (field: string, value: string) => {
     setFormData(prev => (({
@@ -34,11 +36,25 @@ export default function JoinPage() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
+    setEmailError('');
 
     try {
+      // Check for duplicate email
+      const existingMembers = await BaseCrudService.getAll<NewMemberInterests>('newmemberinterests');
+      const emailExists = existingMembers.items.some(member => 
+        member.email?.toLowerCase() === formData.email.toLowerCase()
+      );
+
+      if (emailExists) {
+        setEmailError('This email address is already registered. Please use a different email or contact us for assistance.');
+        setIsSubmitting(false);
+        return;
+      }
+
       const newMemberData: NewMemberInterests = {
         _id: crypto.randomUUID(),
-        fullName: formData.fullName,
+        firstName: formData.firstName,
+        lastName: formData.lastName,
         email: formData.email,
         phoneNumber: formData.phoneNumber,
         occupation: formData.occupation,
@@ -170,19 +186,36 @@ export default function JoinPage() {
                   <form onSubmit={handleSubmit} className="space-y-6">
                     <div className="grid md:grid-cols-2 gap-6">
                       <div>
-                        <Label htmlFor="fullName" className="font-paragraph text-foreground mb-2 block">
-                          Full Name *
+                        <Label htmlFor="firstName" className="font-paragraph text-foreground mb-2 block">
+                          First Name *
                         </Label>
                         <Input
-                          id="fullName"
+                          id="firstName"
                           type="text"
-                          value={formData.fullName}
-                          onChange={(e) => handleInputChange('fullName', e.target.value)}
+                          value={formData.firstName}
+                          onChange={(e) => handleInputChange('firstName', e.target.value)}
                           required
                           className="font-paragraph"
-                          placeholder="Enter your full name"
+                          placeholder="Enter your first name"
                         />
                       </div>
+                      <div>
+                        <Label htmlFor="lastName" className="font-paragraph text-foreground mb-2 block">
+                          Last Name *
+                        </Label>
+                        <Input
+                          id="lastName"
+                          type="text"
+                          value={formData.lastName}
+                          onChange={(e) => handleInputChange('lastName', e.target.value)}
+                          required
+                          className="font-paragraph"
+                          placeholder="Enter your last name"
+                        />
+                      </div>
+                    </div>
+
+                    <div className="grid md:grid-cols-2 gap-6">
                       <div>
                         <Label htmlFor="email" className="font-paragraph text-foreground mb-2 block">
                           Email Address *
@@ -196,10 +229,10 @@ export default function JoinPage() {
                           className="font-paragraph"
                           placeholder="Enter your email address"
                         />
+                        {emailError && (
+                          <p className="text-red-600 text-sm mt-2 font-paragraph">{emailError}</p>
+                        )}
                       </div>
-                    </div>
-
-                    <div className="grid md:grid-cols-2 gap-6">
                       <div>
                         <Label htmlFor="phoneNumber" className="font-paragraph text-foreground mb-2 block">
                           Phone Number *
@@ -214,20 +247,21 @@ export default function JoinPage() {
                           placeholder="Enter your phone number"
                         />
                       </div>
-                      <div>
-                        <Label htmlFor="occupation" className="font-paragraph text-foreground mb-2 block">
-                          Occupation *
-                        </Label>
-                        <Input
-                          id="occupation"
-                          type="text"
-                          value={formData.occupation}
-                          onChange={(e) => handleInputChange('occupation', e.target.value)}
-                          required
-                          className="font-paragraph"
-                          placeholder="Enter your occupation"
-                        />
-                      </div>
+                    </div>
+
+                    <div>
+                      <Label htmlFor="occupation" className="font-paragraph text-foreground mb-2 block">
+                        Occupation *
+                      </Label>
+                      <Input
+                        id="occupation"
+                        type="text"
+                        value={formData.occupation}
+                        onChange={(e) => handleInputChange('occupation', e.target.value)}
+                        required
+                        className="font-paragraph"
+                        placeholder="Enter your occupation"
+                      />
                     </div>
 
                     <div>
