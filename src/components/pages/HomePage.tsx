@@ -120,7 +120,7 @@ export default function HomePage() {
   return (
     <div className="min-h-screen bg-primary">
       {/* Fixed Navigation */}
-      <nav className="fixed top-0 left-0 right-0 w-screen px-4 md:px-6 py-4 flex justify-between items-center bg-primary shadow-lg z-[9999] overflow-hidden">
+      <nav className="fixed top-0 left-0 right-0 w-screen px-4 md:px-6 py-4 flex justify-between items-center bg-primary shadow-lg z-[9999]">
         <div className="flex items-center space-x-4 md:space-x-8">
           <Link to="/" className="flex items-center flex-shrink-0">
             <Image
