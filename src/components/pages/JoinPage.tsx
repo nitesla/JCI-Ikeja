@@ -59,7 +59,7 @@ export default function JoinPage() {
 
   if (isSubmitted) {
     return (
-      <div className="min-h-screen bg-background">
+      <div className="bg-background">
         <Header />
 
         {/* Add padding to account for fixed navbar */}
@@ -93,7 +93,7 @@ export default function JoinPage() {
   }
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="bg-background">
       <Header />
 
       {/* Add padding to account for fixed navbar */}
