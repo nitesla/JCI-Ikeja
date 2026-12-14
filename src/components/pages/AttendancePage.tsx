@@ -70,7 +70,7 @@ export default function AttendancePage() {
         submissionDate: new Date().toISOString()
       };
 
-      await BaseCrudService.create('newmemberinterests', attendanceRecord);
+      await BaseCrudService.create('GeneralAssemblyAttendance', attendanceRecord);
       setIsSubmitted(true);
     } catch (error) {
       console.error('Error recording attendance:', error);
