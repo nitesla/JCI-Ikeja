@@ -15,7 +15,7 @@ export default function AboutPage() {
       <section className="bg-primary py-20">
         <div className="max-w-[100rem] mx-auto px-6">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
-            <div>
+            <div className="text-center lg:text-left">
               <h1 className="font-heading text-5xl md:text-6xl text-primary-foreground mb-6 leading-tight">
                 About
                 <span className="block italic">JCI Ikeja</span>
