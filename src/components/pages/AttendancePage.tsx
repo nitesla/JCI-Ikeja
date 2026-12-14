@@ -64,7 +64,7 @@ export default function AttendancePage() {
         fullName: `${formData.firstName} ${formData.lastName}`,
         email: formData.email,
         phoneNumber: formData.phoneNumber,
-        attendanceDate: new Date().toISOString(),
+        attendanceDate: new Date(),
         notes: `General Assembly Attendance - ${currentMonth} ${currentYear}`
       };
 
