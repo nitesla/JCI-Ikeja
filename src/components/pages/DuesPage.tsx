@@ -79,7 +79,7 @@ export default function DuesPage() {
 
   if (isSubmitted) {
     return (
-      <div className="min-h-screen bg-background overflow-x-hidden">
+      <div className="min-h-screen bg-background">
         <Header />
 
         <div className="pt-20 md:pt-24">
@@ -157,7 +157,7 @@ export default function DuesPage() {
   }
 
   return (
-    <div className="min-h-screen bg-background overflow-x-hidden">
+    <div className="min-h-screen bg-background">
       <Header />
 
       <div className="pt-20 md:pt-24">
