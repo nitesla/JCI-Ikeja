@@ -251,16 +251,6 @@ export default function HomePage() {
                       >
                         Attendance
                       </Link>
-                      <Link
-                        to="/join"
-                        onClick={() => {
-                          setIsMobileMenuOpen(false);
-                          setIsMembershipOpen(false);
-                        }}
-                        className="text-primary-foreground/80 hover:text-primary-foreground font-paragraph text-sm transition-colors"
-                      >
-                        Join Membership
-                      </Link>
                     </div>
                   )}
                 </div>
