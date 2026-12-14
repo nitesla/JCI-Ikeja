@@ -10,6 +10,7 @@ import EventsPage from '@/components/pages/EventsPage';
 import NewsletterPage from '@/components/pages/NewsletterPage';
 import JoinPage from '@/components/pages/JoinPage';
 import DuesPage from '@/components/pages/DuesPage';
+import AttendancePage from '@/components/pages/AttendancePage';
 
 // Layout component that includes ScrollToTop
 function Layout() {
@@ -58,6 +59,10 @@ const router = createBrowserRouter([
       {
         path: "dues",
         element: <DuesPage />,
+      },
+      {
+        path: "attendance",
+        element: <AttendancePage />,
       },
       {
         path: "*",

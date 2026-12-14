@@ -1,15 +1,14 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Image } from '@/components/ui/image';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
-import { CheckCircle, CreditCard, DollarSign, Menu, AlertCircle } from 'lucide-react';
+import { CheckCircle, CreditCard, DollarSign, AlertCircle } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { BaseCrudService } from '@/integrations';
+import Header from '@/components/Header';
 
 export default function DuesPage() {
   const [formData, setFormData] = useState({
@@ -21,7 +20,6 @@ export default function DuesPage() {
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [paymentError, setPaymentError] = useState('');
 
   const handleInputChange = (field: string, value: string) => {
@@ -38,14 +36,12 @@ export default function DuesPage() {
     setPaymentError('');
 
     try {
-      // Validate form data
       if (!formData.memberName || !formData.email || !formData.paymentMethod) {
         setPaymentError('Please fill in all required fields.');
         setIsSubmitting(false);
         return;
       }
 
-      // Save payment record to database
       const paymentRecord = {
         _id: crypto.randomUUID(),
         fullName: formData.memberName,
@@ -57,7 +53,6 @@ export default function DuesPage() {
         status: 'pending'
       };
 
-      // Store the payment record in the database
       await BaseCrudService.create('newmemberinterests', {
         _id: paymentRecord._id,
         fullName: formData.memberName,
@@ -69,8 +64,6 @@ export default function DuesPage() {
         submissionDate: new Date().toISOString()
       });
 
-      // Redirect to Paystack payment link with return URL
-      // The return URL will redirect back to the dues page after payment
       const returnUrl = `${window.location.origin}/dues?payment_status=completed&member_id=${paymentRecord._id}`;
       const paystackUrl = `https://paystack.shop/pay/jciikeja-annual-due?redirect_url=${encodeURIComponent(returnUrl)}`;
       
@@ -87,125 +80,9 @@ export default function DuesPage() {
   if (isSubmitted) {
     return (
       <div className="min-h-screen bg-background overflow-x-hidden">
-        {/* Navigation */}
-        <nav className="fixed top-0 left-0 right-0 w-full px-4 md:px-6 py-4 flex justify-between items-center bg-primary shadow-lg z-50">
-          <div className="flex items-center space-x-4 md:space-x-8">
-            <Link to="/" className="flex items-center">
-              <Image 
-                src="https://static.wixstatic.com/media/eafe55_c874b02a5aa242219db0106b6bff4e8b~mv2.png"
-                alt="JCI Ikeja Logo"
-                width={160}
-                className="h-12 md:h-16 w-auto"
-              />
-            </Link>
-            <div className="hidden md:flex space-x-6">
-              <Link to="/about" className="text-primary-foreground/80 hover:text-primary-foreground font-paragraph text-sm transition-colors">
-                About
-              </Link>
-              <Link to="/board" className="text-primary-foreground/80 hover:text-primary-foreground font-paragraph text-sm transition-colors">
-                Board
-              </Link>
-              <Link to="/gallery" className="text-primary-foreground/80 hover:text-primary-foreground font-paragraph text-sm transition-colors">
-                Gallery
-              </Link>
-              <Link to="/events" className="text-primary-foreground/80 hover:text-primary-foreground font-paragraph text-sm transition-colors">
-                Events
-              </Link>
-              <Link to="/newsletter" className="text-primary-foreground/80 hover:text-primary-foreground font-paragraph text-sm transition-colors">
-                Newsletter
-              </Link>
-              <Link to="/dues" className="text-primary-foreground/80 hover:text-primary-foreground font-paragraph text-sm transition-colors">
-                Annual Dues
-              </Link>
-            </div>
-          </div>
-          <div className="flex items-center gap-4">
-            <Link to="/join" className="hidden md:block">
-              <Button className="bg-buttonbackground text-buttonforeground hover:bg-buttonbackground/90">
-                Join Us
-              </Button>
-            </Link>
-            
-            {/* Mobile Menu Button */}
-            <Sheet open={isMobileMenuOpen} onOpenChange={setIsMobileMenuOpen}>
-              <SheetTrigger asChild className="md:hidden">
-                <Button variant="ghost" size="icon" className="text-cyan-400 hover:bg-primary-foreground/10 hover:text-cyan-300 transition-colors">
-                  <Menu className="h-6 w-6" />
-                </Button>
-              </SheetTrigger>
-              <SheetContent side="right" className="w-64 bg-primary border-l border-primary-foreground/20 p-0">
-                <div className="flex flex-col h-full">
-                  {/* Menu Items */}
-                  <div className="flex flex-col space-y-6 px-6 pb-8 pt-20">
-                    <Link 
-                      to="/" 
-                      onClick={() => setIsMobileMenuOpen(false)}
-                      className="text-primary-foreground/90 hover:text-primary-foreground font-paragraph text-base transition-colors"
-                    >
-                      Home
-                    </Link>
-                    <Link 
-                      to="/about" 
-                      onClick={() => setIsMobileMenuOpen(false)}
-                      className="text-primary-foreground/90 hover:text-primary-foreground font-paragraph text-base transition-colors"
-                    >
-                      About
-                    </Link>
-                    <Link 
-                      to="/board" 
-                      onClick={() => setIsMobileMenuOpen(false)}
-                      className="text-primary-foreground/90 hover:text-primary-foreground font-paragraph text-base transition-colors"
-                    >
-                      Board
-                    </Link>
-                    <Link 
-                      to="/gallery" 
-                      onClick={() => setIsMobileMenuOpen(false)}
-                      className="text-primary-foreground/90 hover:text-primary-foreground font-paragraph text-base transition-colors"
-                    >
-                      Gallery
-                    </Link>
-                    <Link 
-                      to="/events" 
-                      onClick={() => setIsMobileMenuOpen(false)}
-                      className="text-primary-foreground/90 hover:text-primary-foreground font-paragraph text-base transition-colors"
-                    >
-                      Events
-                    </Link>
-                    <Link 
-                      to="/newsletter" 
-                      onClick={() => setIsMobileMenuOpen(false)}
-                      className="text-primary-foreground/90 hover:text-primary-foreground font-paragraph text-base transition-colors"
-                    >
-                      Newsletter
-                    </Link>
-                    <Link 
-                      to="/dues" 
-                      onClick={() => setIsMobileMenuOpen(false)}
-                      className="text-primary-foreground/90 hover:text-primary-foreground font-paragraph text-base transition-colors"
-                    >
-                      Annual Dues
-                    </Link>
-                    <div className="border-t border-primary-foreground/20 pt-6">
-                      <Link 
-                        to="/join" 
-                        onClick={() => setIsMobileMenuOpen(false)}
-                      >
-                        <Button className="w-full bg-buttonbackground text-buttonforeground hover:bg-buttonbackground/90">
-                          Join Us
-                        </Button>
-                      </Link>
-                    </div>
-                  </div>
-                </div>
-              </SheetContent>
-            </Sheet>
-          </div>
-        </nav>
+        <Header />
 
-        {/* Add padding to account for fixed navbar */}
         <div className="pt-20 md:pt-24">
-          {/* Success Message */}
           <div className="min-h-[80vh] flex items-center justify-center px-6">
             <div className="text-center max-w-2xl">
               <CheckCircle className="h-16 w-16 text-cyan-400 mx-auto mb-6" />
@@ -229,7 +106,6 @@ export default function DuesPage() {
           </div>
         </div>
 
-        {/* Footer */}
         <footer className="bg-primary py-12">
           <div className="max-w-[100rem] mx-auto px-6">
             <div className="grid md:grid-cols-3 gap-8">
@@ -282,125 +158,9 @@ export default function DuesPage() {
 
   return (
     <div className="min-h-screen bg-background overflow-x-hidden">
-      {/* Navigation */}
-      <nav className="fixed top-0 left-0 right-0 w-full px-4 md:px-6 py-4 flex justify-between items-center bg-primary shadow-lg z-50">
-        <div className="flex items-center space-x-4 md:space-x-8">
-          <Link to="/" className="flex items-center">
-            <Image 
-              src="https://static.wixstatic.com/media/eafe55_c874b02a5aa242219db0106b6bff4e8b~mv2.png"
-              alt="JCI Ikeja Logo"
-              width={160}
-              className="h-12 md:h-16 w-auto"
-            />
-          </Link>
-          <div className="hidden md:flex space-x-6">
-            <Link to="/about" className="text-primary-foreground/80 hover:text-primary-foreground font-paragraph text-sm transition-colors">
-              About
-            </Link>
-            <Link to="/board" className="text-primary-foreground/80 hover:text-primary-foreground font-paragraph text-sm transition-colors">
-              Board
-            </Link>
-            <Link to="/gallery" className="text-primary-foreground/80 hover:text-primary-foreground font-paragraph text-sm transition-colors">
-              Gallery
-            </Link>
-            <Link to="/events" className="text-primary-foreground/80 hover:text-primary-foreground font-paragraph text-sm transition-colors">
-              Events
-            </Link>
-            <Link to="/newsletter" className="text-primary-foreground/80 hover:text-primary-foreground font-paragraph text-sm transition-colors">
-              Newsletter
-            </Link>
-            <Link to="/dues" className="text-primary-foreground/80 hover:text-primary-foreground font-paragraph text-sm transition-colors">
-              Annual Dues
-            </Link>
-          </div>
-        </div>
-        <div className="flex items-center gap-4">
-          <Link to="/join" className="hidden md:block">
-            <Button className="bg-buttonbackground text-buttonforeground hover:bg-buttonbackground/90">
-              Join Us
-            </Button>
-          </Link>
-          
-          {/* Mobile Menu Button */}
-          <Sheet open={isMobileMenuOpen} onOpenChange={setIsMobileMenuOpen}>
-            <SheetTrigger asChild className="md:hidden">
-              <Button variant="ghost" size="icon" className="text-cyan-400 hover:bg-primary-foreground/10 hover:text-cyan-300 transition-colors">
-                <Menu className="h-6 w-6" />
-              </Button>
-            </SheetTrigger>
-            <SheetContent side="right" className="w-64 bg-primary border-l border-primary-foreground/20 p-0">
-              <div className="flex flex-col h-full">
-                {/* Menu Items */}
-                <div className="flex flex-col space-y-6 px-6 pb-8 pt-20">
-                  <Link 
-                    to="/" 
-                    onClick={() => setIsMobileMenuOpen(false)}
-                    className="text-primary-foreground/90 hover:text-primary-foreground font-paragraph text-base transition-colors"
-                  >
-                    Home
-                  </Link>
-                  <Link 
-                    to="/about" 
-                    onClick={() => setIsMobileMenuOpen(false)}
-                    className="text-primary-foreground/90 hover:text-primary-foreground font-paragraph text-base transition-colors"
-                  >
-                    About
-                  </Link>
-                  <Link 
-                    to="/board" 
-                    onClick={() => setIsMobileMenuOpen(false)}
-                    className="text-primary-foreground/90 hover:text-primary-foreground font-paragraph text-base transition-colors"
-                  >
-                    Board
-                  </Link>
-                  <Link 
-                    to="/gallery" 
-                    onClick={() => setIsMobileMenuOpen(false)}
-                    className="text-primary-foreground/90 hover:text-primary-foreground font-paragraph text-base transition-colors"
-                  >
-                    Gallery
-                  </Link>
-                  <Link 
-                    to="/events" 
-                    onClick={() => setIsMobileMenuOpen(false)}
-                    className="text-primary-foreground/90 hover:text-primary-foreground font-paragraph text-base transition-colors"
-                  >
-                    Events
-                  </Link>
-                  <Link 
-                    to="/newsletter" 
-                    onClick={() => setIsMobileMenuOpen(false)}
-                    className="text-primary-foreground/90 hover:text-primary-foreground font-paragraph text-base transition-colors"
-                  >
-                    Newsletter
-                  </Link>
-                  <Link 
-                    to="/dues" 
-                    onClick={() => setIsMobileMenuOpen(false)}
-                    className="text-primary-foreground/90 hover:text-primary-foreground font-paragraph text-base transition-colors"
-                  >
-                    Annual Dues
-                  </Link>
-                  <div className="border-t border-primary-foreground/20 pt-6">
-                    <Link 
-                      to="/join" 
-                      onClick={() => setIsMobileMenuOpen(false)}
-                    >
-                      <Button className="w-full bg-buttonbackground text-buttonforeground hover:bg-buttonbackground/90">
-                        Join Us
-                      </Button>
-                    </Link>
-                  </div>
-                </div>
-              </div>
-            </SheetContent>
-          </Sheet>
-        </div>
-      </nav>
+      <Header />
 
-      {/* Add padding to account for fixed navbar */}
       <div className="pt-20 md:pt-24">
-        {/* Hero Section */}
         <section className="bg-primary py-20">
           <div className="max-w-[100rem] mx-auto px-6 text-center">
             <motion.h1 
@@ -423,7 +183,6 @@ export default function DuesPage() {
           </div>
         </section>
 
-        {/* Benefits Section */}
         <section className="py-20">
           <div className="max-w-[100rem] mx-auto px-6">
             <div className="text-center mb-16">
@@ -482,7 +241,6 @@ export default function DuesPage() {
           </div>
         </section>
 
-        {/* Payment Form Section */}
         <section className="bg-secondary py-20">
           <div className="max-w-[100rem] mx-auto px-6">
             <div className="max-w-2xl mx-auto">
@@ -624,7 +382,6 @@ export default function DuesPage() {
           </div>
         </section>
 
-        {/* Footer */}
         <footer className="bg-primary py-12">
           <div className="max-w-[100rem] mx-auto px-6">
             <div className="grid md:grid-cols-3 gap-8">
