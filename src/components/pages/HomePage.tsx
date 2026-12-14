@@ -159,7 +159,7 @@ export default function HomePage() {
                   Annual Dues
                 </Link>
                 <Link to="/attendance" className="block px-4 py-2 hover:bg-primary-foreground/90 font-paragraph text-sm transition-colors">
-                  GA Attendance
+                  Attendance
                 </Link>
               </div>
             </div>
