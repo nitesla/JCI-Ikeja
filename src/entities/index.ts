@@ -88,16 +88,14 @@ export interface GeneralAssemblyAttendance {
   _updatedDate?: Date;
   /** @wixFieldType text */
   fullName?: string;
-  /** @wixFieldType datetime */
-  attendanceDateTime?: Date | string;
   /** @wixFieldType text */
   email?: string;
   /** @wixFieldType text */
   phoneNumber?: string;
-  /** @wixFieldType date */
-  attendanceDate?: Date | string;
   /** @wixFieldType text */
   notes?: string;
+  /** @wixFieldType datetime */
+  attendanceDate?: Date | string;
 }
 
 
