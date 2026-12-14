@@ -155,9 +155,9 @@ export default function HomePage() {
                 <ChevronDown className="h-4 w-4" />
               </button>
               <div className="absolute left-0 mt-0 w-48 bg-primary-foreground text-primary rounded-md shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 py-2 z-[9999]">
-                <Link to="/dues" className="block px-4 py-2 hover:bg-primary-foreground/90 font-paragraph text-sm transition-colors">
+                {/* <Link to="/dues" className="block px-4 py-2 hover:bg-primary-foreground/90 font-paragraph text-sm transition-colors">
                   Annual Dues
-                </Link>
+                </Link> */}
                 <Link to="/attendance" className="block px-4 py-2 hover:bg-primary-foreground/90 font-paragraph text-sm transition-colors">
                   Attendance
                 </Link>
@@ -231,7 +231,7 @@ export default function HomePage() {
                   </button>
                   {isMembershipOpen && (
                     <div className="flex flex-col space-y-3 mt-3 pl-4 border-l border-primary-foreground/20">
-                      <Link
+                      {/* <Link
                         to="/dues"
                         onClick={() => {
                           setIsMobileMenuOpen(false);
@@ -240,7 +240,7 @@ export default function HomePage() {
                         className="text-primary-foreground/80 hover:text-primary-foreground font-paragraph text-sm transition-colors"
                       >
                         Annual Dues
-                      </Link>
+                      </Link> */}
                       <Link
                         to="/attendance"
                         onClick={() => {
