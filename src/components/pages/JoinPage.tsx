@@ -1,15 +1,15 @@
-import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import Header from '@/components/Header';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { Textarea } from '@/components/ui/textarea';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { CheckCircle, Users, Heart, Target } from 'lucide-react';
-import { BaseCrudService } from '@/integrations';
+import { Textarea } from '@/components/ui/textarea';
 import { NewMemberInterests } from '@/entities';
-import Header from '@/components/Header';
+import { BaseCrudService } from '@/integrations';
+import { CheckCircle, Heart, Target, Users } from 'lucide-react';
+import { useState } from 'react';
+import { Link } from 'react-router-dom';
 
 export default function JoinPage() {
   const [formData, setFormData] = useState({
@@ -40,7 +40,7 @@ export default function JoinPage() {
     try {
       // Check for duplicate email
       const existingMembers = await BaseCrudService.getAll<NewMemberInterests>('newmemberinterests');
-      const emailExists = existingMembers.items.some(member => 
+      const emailExists = existingMembers.items.some(member =>
         member.email?.toLowerCase() === formData.email.toLowerCase()
       );
 
@@ -82,7 +82,7 @@ export default function JoinPage() {
             <CheckCircle className="h-16 w-16 text-cyan-400 mx-auto mb-6" />
             <h1 className="font-heading text-4xl text-foreground mb-4">Thank You!</h1>
             <p className="font-paragraph text-xl text-foreground/80 mb-8 leading-relaxed">
-              Your membership interest has been submitted successfully. Our team will review your 
+              Your membership interest has been submitted successfully. Our team will review your
               application and contact you soon with next steps.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
@@ -115,7 +115,7 @@ export default function JoinPage() {
             <span className="block italic">Local Organization</span>
           </h1>
           <p className="font-paragraph text-xl text-primary-foreground/90 max-w-3xl mx-auto leading-relaxed">
-            Become part of a dynamic community of young leaders committed to creating positive 
+            Become part of a dynamic community of young leaders committed to creating positive
             change in JCI Ikeja and beyond through service, leadership, and fellowship.
           </p>
         </div>
@@ -137,7 +137,7 @@ export default function JoinPage() {
               </div>
               <h3 className="font-heading text-2xl text-foreground mb-4">Leadership Development</h3>
               <p className="font-paragraph text-foreground/80 leading-relaxed">
-                Develop essential leadership skills through training programs, workshops, and 
+                Develop essential leadership skills through training programs, workshops, and
                 hands-on experience in managing projects and events.
               </p>
             </div>
@@ -147,7 +147,7 @@ export default function JoinPage() {
               </div>
               <h3 className="font-heading text-2xl text-foreground mb-4">Community Impact</h3>
               <p className="font-paragraph text-foreground/80 leading-relaxed">
-                Make a meaningful difference in your community through service projects, 
+                Make a meaningful difference in your community through service projects,
                 advocacy initiatives, and social impact programs.
               </p>
             </div>
@@ -157,7 +157,7 @@ export default function JoinPage() {
               </div>
               <h3 className="font-heading text-2xl text-foreground mb-4">Professional Growth</h3>
               <p className="font-paragraph text-foreground/80 leading-relaxed">
-                Expand your professional network, gain valuable skills, and access career 
+                Expand your professional network, gain valuable skills, and access career
                 development opportunities through our global network.
               </p>
             </div>
@@ -174,7 +174,7 @@ export default function JoinPage() {
                 Express Your Interest
               </h2>
               <p className="font-paragraph text-lg text-secondary-foreground/80 leading-relaxed">
-                Fill out the form below to express your interest in joining our local organization. 
+                Fill out the form below to express your interest in joining our local organization.
                 We'll contact you with more information about membership requirements and next steps.
               </p>
             </div>
@@ -292,8 +292,8 @@ export default function JoinPage() {
                     />
                   </div>
 
-                  <Button 
-                    type="submit" 
+                  <Button
+                    type="submit"
                     disabled={isSubmitting}
                     className="w-full bg-buttonbackground text-buttonforeground hover:bg-buttonbackground/90 py-3"
                   >
@@ -363,7 +363,7 @@ export default function JoinPage() {
             <div>
               <h3 className="font-heading text-xl text-primary-foreground mb-4">JCI Ikeja</h3>
               <p className="font-paragraph text-primary-foreground/80 leading-relaxed">
-                Empowering young leaders to create positive change in Ikeja and beyond through 
+                Empowering young leaders to create positive change in Ikeja and beyond through
                 community service and professional development.
               </p>
             </div>
