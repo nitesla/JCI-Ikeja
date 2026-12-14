@@ -157,10 +157,10 @@ export default function DuesPage() {
   }
 
   return (
-    <div className="min-h-screen bg-background overflow-hidden">
+    <div className="min-h-screen bg-background">
       <Header />
 
-      <div className="pt-20 md:pt-24 overflow-y-auto max-h-[calc(100vh-5rem)] md:max-h-[calc(100vh-6rem)]">
+      <div className="pt-20 md:pt-24">
         <section className="bg-primary py-20">
           <div className="max-w-[100rem] mx-auto px-6 text-center">
             <motion.h1 
