@@ -4,7 +4,7 @@ import { Image } from '@/components/ui/image';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
-import { ArrowRight, Users, Calendar, BookOpen, Camera, Award, Users2, CheckCircle2, Heart, Menu } from 'lucide-react';
+import { ArrowRight, Users, Calendar, BookOpen, Camera, Award, Users2, CheckCircle2, Heart, Menu, ChevronDown } from 'lucide-react';
 import { motion } from 'framer-motion';
 
 // Animation variants
@@ -99,6 +99,7 @@ export default function HomePage() {
   const [isPresidentDialogOpen, setIsPresidentDialogOpen] = useState(false);
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isMembershipOpen, setIsMembershipOpen] = useState(false);
 
   // Carousel images for the statistics section
   const carouselImages = [
@@ -130,7 +131,7 @@ export default function HomePage() {
             />
           </Link>
           {/* Desktop Menu */}
-          <div className="hidden md:flex space-x-6">
+          <div className="hidden md:flex space-x-6 items-center">
             <Link to="/about" className="text-primary-foreground/80 hover:text-primary-foreground font-paragraph text-sm transition-colors">
               About
             </Link>
@@ -146,9 +147,25 @@ export default function HomePage() {
             <Link to="/newsletter" className="text-primary-foreground/80 hover:text-primary-foreground font-paragraph text-sm transition-colors">
               Newsletter
             </Link>
-            <Link to="/dues" className="text-primary-foreground/80 hover:text-primary-foreground font-paragraph text-sm transition-colors">
-              Annual Dues
-            </Link>
+            
+            {/* Membership Dropdown */}
+            <div className="relative group">
+              <button className="text-primary-foreground/80 hover:text-primary-foreground font-paragraph text-sm transition-colors flex items-center gap-1">
+                Membership
+                <ChevronDown className="h-4 w-4" />
+              </button>
+              <div className="absolute left-0 mt-0 w-48 bg-primary-foreground text-primary rounded-md shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 py-2 z-50">
+                <Link to="/dues" className="block px-4 py-2 hover:bg-primary-foreground/90 font-paragraph text-sm transition-colors">
+                  Annual Dues
+                </Link>
+                <Link to="/attendance" className="block px-4 py-2 hover:bg-primary-foreground/90 font-paragraph text-sm transition-colors">
+                  Attendance
+                </Link>
+                <Link to="/join" className="block px-4 py-2 hover:bg-primary-foreground/90 font-paragraph text-sm transition-colors">
+                  Join Membership
+                </Link>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -170,52 +187,98 @@ export default function HomePage() {
             <div className="flex flex-col h-full">
               {/* Menu Items */}
               <div className="flex flex-col space-y-6 px-6 pb-8 pt-20">
-              <Link 
-                to="/about" 
-                onClick={() => setIsMobileMenuOpen(false)}
-                className="text-primary-foreground/90 hover:text-primary-foreground font-paragraph text-base transition-colors"
-              >
-                About
-              </Link>
-              <Link 
-                to="/board" 
-                onClick={() => setIsMobileMenuOpen(false)}
-                className="text-primary-foreground/90 hover:text-primary-foreground font-paragraph text-base transition-colors"
-              >
-                Board
-              </Link>
-              <Link 
-                to="/gallery" 
-                onClick={() => setIsMobileMenuOpen(false)}
-                className="text-primary-foreground/90 hover:text-primary-foreground font-paragraph text-base transition-colors"
-              >
-                Gallery
-              </Link>
-              <Link 
-                to="/events" 
-                onClick={() => setIsMobileMenuOpen(false)}
-                className="text-primary-foreground/90 hover:text-primary-foreground font-paragraph text-base transition-colors"
-              >
-                Events
-              </Link>
-              <Link 
-                to="/newsletter" 
-                onClick={() => setIsMobileMenuOpen(false)}
-                className="text-primary-foreground/90 hover:text-primary-foreground font-paragraph text-base transition-colors"
-              >
-                Newsletter
-              </Link>
-              <div className="border-t border-primary-foreground/20 pt-6">
                 <Link 
-                  to="/join" 
+                  to="/about" 
                   onClick={() => setIsMobileMenuOpen(false)}
+                  className="text-primary-foreground/90 hover:text-primary-foreground font-paragraph text-base transition-colors"
                 >
-                  <Button className="w-full bg-buttonbackground text-buttonforeground hover:bg-buttonbackground/90">
-                    Join Us
-                  </Button>
+                  About
                 </Link>
+                <Link 
+                  to="/board" 
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className="text-primary-foreground/90 hover:text-primary-foreground font-paragraph text-base transition-colors"
+                >
+                  Board
+                </Link>
+                <Link 
+                  to="/gallery" 
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className="text-primary-foreground/90 hover:text-primary-foreground font-paragraph text-base transition-colors"
+                >
+                  Gallery
+                </Link>
+                <Link 
+                  to="/events" 
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className="text-primary-foreground/90 hover:text-primary-foreground font-paragraph text-base transition-colors"
+                >
+                  Events
+                </Link>
+                <Link 
+                  to="/newsletter" 
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className="text-primary-foreground/90 hover:text-primary-foreground font-paragraph text-base transition-colors"
+                >
+                  Newsletter
+                </Link>
+                
+                {/* Mobile Membership Section */}
+                <div className="border-t border-primary-foreground/20 pt-6">
+                  <button 
+                    onClick={() => setIsMembershipOpen(!isMembershipOpen)}
+                    className="text-primary-foreground/90 hover:text-primary-foreground font-paragraph text-base transition-colors flex items-center gap-2 w-full"
+                  >
+                    Membership
+                    <ChevronDown className={`h-4 w-4 transition-transform ${isMembershipOpen ? 'rotate-180' : ''}`} />
+                  </button>
+                  {isMembershipOpen && (
+                    <div className="flex flex-col space-y-3 mt-3 pl-4 border-l border-primary-foreground/20">
+                      <Link 
+                        to="/dues" 
+                        onClick={() => {
+                          setIsMobileMenuOpen(false);
+                          setIsMembershipOpen(false);
+                        }}
+                        className="text-primary-foreground/80 hover:text-primary-foreground font-paragraph text-sm transition-colors"
+                      >
+                        Annual Dues
+                      </Link>
+                      <Link 
+                        to="/attendance" 
+                        onClick={() => {
+                          setIsMobileMenuOpen(false);
+                          setIsMembershipOpen(false);
+                        }}
+                        className="text-primary-foreground/80 hover:text-primary-foreground font-paragraph text-sm transition-colors"
+                      >
+                        Attendance
+                      </Link>
+                      <Link 
+                        to="/join" 
+                        onClick={() => {
+                          setIsMobileMenuOpen(false);
+                          setIsMembershipOpen(false);
+                        }}
+                        className="text-primary-foreground/80 hover:text-primary-foreground font-paragraph text-sm transition-colors"
+                      >
+                        Join Membership
+                      </Link>
+                    </div>
+                  )}
+                </div>
+
+                <div className="border-t border-primary-foreground/20 pt-6">
+                  <Link 
+                    to="/join" 
+                    onClick={() => setIsMobileMenuOpen(false)}
+                  >
+                    <Button className="w-full bg-buttonbackground text-buttonforeground hover:bg-buttonbackground/90">
+                      Join Us
+                    </Button>
+                  </Link>
+                </div>
               </div>
-            </div>
             </div>
           </SheetContent>
         </Sheet>
