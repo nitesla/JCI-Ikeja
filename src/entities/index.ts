@@ -79,6 +79,27 @@ export interface GalleryImages {
 
 
 /**
+ * Collection ID: generalassemblyattendance
+ * Interface for GeneralAssemblyAttendance
+ */
+export interface GeneralAssemblyAttendance {
+  _id: string;
+  _createdDate?: Date;
+  _updatedDate?: Date;
+  /** @wixFieldType text */
+  fullName?: string;
+  /** @wixFieldType text */
+  email?: string;
+  /** @wixFieldType text */
+  phoneNumber?: string;
+  /** @wixFieldType date */
+  attendanceDate?: Date | string;
+  /** @wixFieldType text */
+  notes?: string;
+}
+
+
+/**
  * Collection ID: newmemberinterests
  * Interface for NewMemberInterests
  */

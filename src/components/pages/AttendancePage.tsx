@@ -64,13 +64,11 @@ export default function AttendancePage() {
         fullName: `${formData.firstName} ${formData.lastName}`,
         email: formData.email,
         phoneNumber: formData.phoneNumber,
-        occupation: '',
-        reasonForInterest: `General Assembly Attendance - ${currentMonth} ${currentYear}`,
-        preferredContactMethod: 'email',
-        submissionDate: new Date().toISOString()
+        attendanceDate: new Date().toISOString(),
+        notes: `General Assembly Attendance - ${currentMonth} ${currentYear}`
       };
 
-      await BaseCrudService.create('GeneralAssemblyAttendance', attendanceRecord);
+      await BaseCrudService.create('generalassemblyattendance', attendanceRecord);
       setIsSubmitted(true);
     } catch (error) {
       console.error('Error recording attendance:', error);
