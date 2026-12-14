@@ -79,29 +79,27 @@ export default function DuesPage() {
 
   if (isSubmitted) {
     return (
-      <div className="bg-background">
+      <div className="bg-background min-h-screen flex flex-col">
         <Header />
 
-        <div className="pt-20 md:pt-24">
-          <div className="min-h-[80vh] flex items-center justify-center px-6">
-            <div className="text-center max-w-2xl">
-              <CheckCircle className="h-16 w-16 text-cyan-400 mx-auto mb-6" />
-              <h1 className="font-heading text-4xl text-foreground mb-4">Payment Successful!</h1>
-              <p className="font-paragraph text-xl text-foreground/80 mb-8 leading-relaxed">
-                Thank you for paying your annual dues. Your membership is now active and you have full access to all JCI Ikeja benefits and activities.
-              </p>
-              <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                <Link to="/">
-                  <Button className="bg-buttonbackground text-buttonforeground hover:bg-buttonbackground/90 px-8 py-3">
-                    Return Home
-                  </Button>
-                </Link>
-                <Link to="/events">
-                  <Button variant="outline" className="border-foreground text-foreground hover:bg-foreground hover:text-background px-8 py-3">
-                    View Events
-                  </Button>
-                </Link>
-              </div>
+        <div className="flex-1 flex items-center justify-center px-6 py-20">
+          <div className="text-center max-w-2xl">
+            <CheckCircle className="h-16 w-16 text-cyan-400 mx-auto mb-6" />
+            <h1 className="font-heading text-4xl text-foreground mb-4">Payment Successful!</h1>
+            <p className="font-paragraph text-xl text-foreground/80 mb-8 leading-relaxed">
+              Thank you for paying your annual dues. Your membership is now active and you have full access to all JCI Ikeja benefits and activities.
+            </p>
+            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <Link to="/">
+                <Button className="bg-buttonbackground text-buttonforeground hover:bg-buttonbackground/90 px-8 py-3">
+                  Return Home
+                </Button>
+              </Link>
+              <Link to="/events">
+                <Button variant="outline" className="border-foreground text-foreground hover:bg-foreground hover:text-background px-8 py-3">
+                  View Events
+                </Button>
+              </Link>
             </div>
           </div>
         </div>
@@ -157,10 +155,10 @@ export default function DuesPage() {
   }
 
   return (
-    <div className="bg-background">
+    <div className="bg-background min-h-screen flex flex-col">
       <Header />
 
-      <div className="pt-20 md:pt-24">
+      <div className="flex-1">
         <section className="bg-primary py-20">
           <div className="max-w-[100rem] mx-auto px-6 text-center">
             <motion.h1 
@@ -382,7 +380,7 @@ export default function DuesPage() {
           </div>
         </section>
 
-        <footer className="bg-primary py-12">
+        <footer className="bg-primary py-12 mt-auto">
           <div className="max-w-[100rem] mx-auto px-6">
             <div className="grid md:grid-cols-3 gap-8">
               <div>

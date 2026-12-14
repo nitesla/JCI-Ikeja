@@ -59,32 +59,28 @@ export default function JoinPage() {
 
   if (isSubmitted) {
     return (
-      <div className="bg-background">
+      <div className="bg-background min-h-screen flex flex-col">
         <Header />
 
-        {/* Add padding to account for fixed navbar */}
-        <div className="pt-20 md:pt-24">
-          {/* Success Message */}
-          <div className="min-h-[80vh] flex items-center justify-center px-6">
-            <div className="text-center max-w-2xl">
-              <CheckCircle className="h-16 w-16 text-cyan-400 mx-auto mb-6" />
-              <h1 className="font-heading text-4xl text-foreground mb-4">Thank You!</h1>
-              <p className="font-paragraph text-xl text-foreground/80 mb-8 leading-relaxed">
-                Your membership interest has been submitted successfully. Our team will review your 
-                application and contact you soon with next steps.
-              </p>
-              <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                <Link to="/">
-                  <Button className="bg-buttonbackground text-buttonforeground hover:bg-buttonbackground/90 px-8 py-3">
-                    Return Home
-                  </Button>
-                </Link>
-                <Link to="/about">
-                  <Button variant="outline" className="border-foreground text-foreground hover:bg-foreground hover:text-background px-8 py-3">
-                    Learn More About Us
-                  </Button>
-                </Link>
-              </div>
+        <div className="flex-1 flex items-center justify-center px-6 py-20">
+          <div className="text-center max-w-2xl">
+            <CheckCircle className="h-16 w-16 text-cyan-400 mx-auto mb-6" />
+            <h1 className="font-heading text-4xl text-foreground mb-4">Thank You!</h1>
+            <p className="font-paragraph text-xl text-foreground/80 mb-8 leading-relaxed">
+              Your membership interest has been submitted successfully. Our team will review your 
+              application and contact you soon with next steps.
+            </p>
+            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <Link to="/">
+                <Button className="bg-buttonbackground text-buttonforeground hover:bg-buttonbackground/90 px-8 py-3">
+                  Return Home
+                </Button>
+              </Link>
+              <Link to="/about">
+                <Button variant="outline" className="border-foreground text-foreground hover:bg-foreground hover:text-background px-8 py-3">
+                  Learn More About Us
+                </Button>
+              </Link>
             </div>
           </div>
         </div>
@@ -93,11 +89,10 @@ export default function JoinPage() {
   }
 
   return (
-    <div className="bg-background">
+    <div className="bg-background min-h-screen flex flex-col">
       <Header />
 
-      {/* Add padding to account for fixed navbar */}
-      <div className="pt-20 md:pt-24">
+      <div className="flex-1">
         {/* Hero Section */}
         <section className="bg-primary py-20">
           <div className="max-w-[100rem] mx-auto px-6 text-center">
@@ -330,7 +325,7 @@ export default function JoinPage() {
         </section>
 
         {/* Footer */}
-        <footer className="bg-primary py-12">
+        <footer className="bg-primary py-12 mt-auto">
           <div className="max-w-[100rem] mx-auto px-6">
             <div className="grid md:grid-cols-3 gap-8">
               <div>
