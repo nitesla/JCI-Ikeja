@@ -180,10 +180,10 @@ export default function HomePage() {
               <Menu className="h-6 w-6" />
             </Button>
           </SheetTrigger>
-          <SheetContent side="right" className="w-64 bg-primary border-l border-primary-foreground/20 p-0">
-            <div className="flex flex-col h-full">
+          <SheetContent side="right" className="w-64 bg-primary border-l border-primary-foreground/20 p-0 overflow-y-auto">
+            <div className="flex flex-col">
               {/* Menu Items */}
-              <div className="flex flex-col space-y-6 px-6 pb-8 pt-20">
+              <div className="flex flex-col space-y-6 px-6 pb-8 pt-24">
                 <Link
                   to="/about"
                   onClick={() => setIsMobileMenuOpen(false)}
