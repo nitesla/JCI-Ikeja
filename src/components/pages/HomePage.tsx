@@ -120,7 +120,7 @@ export default function HomePage() {
   return (
     <div className="min-h-screen bg-primary">
       {/* Fixed Navigation */}
-      <nav className="fixed top-0 left-0 right-0 w-screen px-4 md:px-6 py-4 flex justify-between items-center bg-primary shadow-lg z-50 overflow-hidden">
+      <nav className="fixed top-0 left-0 right-0 w-screen px-4 md:px-6 py-4 flex justify-between items-center bg-primary shadow-lg z-[9999] overflow-hidden">
         <div className="flex items-center space-x-4 md:space-x-8">
           <Link to="/" className="flex items-center flex-shrink-0">
             <Image
@@ -154,7 +154,7 @@ export default function HomePage() {
                 Membership
                 <ChevronDown className="h-4 w-4" />
               </button>
-              <div className="absolute left-0 mt-0 w-48 bg-primary-foreground text-primary rounded-md shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 py-2 z-50">
+              <div className="absolute left-0 mt-0 w-48 bg-primary-foreground text-primary rounded-md shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 py-2 z-[9999]">
                 <Link to="/dues" className="block px-4 py-2 hover:bg-primary-foreground/90 font-paragraph text-sm transition-colors">
                   Annual Dues
                 </Link>
