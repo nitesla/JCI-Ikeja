@@ -33,7 +33,8 @@ export default function AttendancePage() {
     firstName: '',
     lastName: '',
     email: '',
-    phoneNumber: ''
+    phoneNumber: '',
+    attendanceTime: ''
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
@@ -53,18 +54,22 @@ export default function AttendancePage() {
     setSubmissionError('');
 
     try {
-      if (!formData.firstName || !formData.lastName || !formData.email || !formData.phoneNumber) {
+      if (!formData.firstName || !formData.lastName || !formData.email || !formData.phoneNumber || !formData.attendanceTime) {
         setSubmissionError('Please fill in all required fields.');
         setIsSubmitting(false);
         return;
       }
+
+      const attendanceDateTime = new Date();
+      const [hours, minutes] = formData.attendanceTime.split(':');
+      attendanceDateTime.setHours(parseInt(hours), parseInt(minutes), 0, 0);
 
       const attendanceRecord = {
         _id: crypto.randomUUID(),
         fullName: `${formData.firstName} ${formData.lastName}`,
         email: formData.email,
         phoneNumber: formData.phoneNumber,
-        attendanceDate: new Date().toISOString(),
+        attendanceDate: attendanceDateTime.toISOString(),
         notes: `General Assembly Attendance - ${currentMonth} ${currentYear}`
       };
 
@@ -264,6 +269,20 @@ export default function AttendancePage() {
                       </div>
                     </div>
 
+                    <div>
+                      <Label htmlFor="attendanceTime" className="font-paragraph text-foreground mb-2 block">
+                        Attendance Time *
+                      </Label>
+                      <Input
+                        id="attendanceTime"
+                        type="time"
+                        value={formData.attendanceTime}
+                        onChange={(e) => handleInputChange('attendanceTime', e.target.value)}
+                        required
+                        className="font-paragraph"
+                      />
+                    </div>
+
                     {submissionError && (
                       <div className="bg-red-50 border border-red-200 p-4 rounded-lg flex gap-3">
                         <AlertCircle className="h-5 w-5 text-red-600 flex-shrink-0 mt-0.5" />
@@ -275,7 +294,7 @@ export default function AttendancePage() {
 
                     <Button 
                       type="submit" 
-                      disabled={isSubmitting || !formData.firstName || !formData.lastName || !formData.email || !formData.phoneNumber}
+                      disabled={isSubmitting || !formData.firstName || !formData.lastName || !formData.email || !formData.phoneNumber || !formData.attendanceTime}
                       className="w-full bg-buttonbackground text-buttonforeground hover:bg-buttonbackground/90 py-3"
                     >
                       {isSubmitting ? 'Recording Attendance...' : 'Record Attendance'}
