@@ -51,10 +51,11 @@ export default function JoinPage() {
         return;
       }
 
-      const newMemberData: NewMemberInterests = {
+      const fullName = `${formData.firstName} ${formData.lastName}`.trim();
+
+      const newMemberData = {
         _id: crypto.randomUUID(),
-        firstName: formData.firstName,
-        lastName: formData.lastName,
+        fullName: fullName,
         email: formData.email,
         phoneNumber: formData.phoneNumber,
         occupation: formData.occupation,
