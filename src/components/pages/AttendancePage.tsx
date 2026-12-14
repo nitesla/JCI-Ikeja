@@ -87,7 +87,7 @@ export default function AttendancePage() {
           <div className="min-h-[80vh] flex items-center justify-center px-6">
             <div className="text-center max-w-2xl">
               <CheckCircle className="h-16 w-16 text-cyan-400 mx-auto mb-6" />
-              <h1 className="font-heading text-4xl text-foreground mb-4">GA Attendance Recorded!</h1>
+              <h1 className="font-heading text-4xl text-foreground mb-4">{currentMonth} General Assembly Attendance Recorded!</h1>
               <p className="font-paragraph text-xl text-foreground/80 mb-8 leading-relaxed">
                 Thank you for recording your General Assembly attendance. Your participation has been noted and will help us track member engagement.
               </p>
