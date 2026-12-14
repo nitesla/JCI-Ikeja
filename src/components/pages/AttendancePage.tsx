@@ -4,32 +4,36 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { CheckCircle, Calendar, Users, Clock, AlertCircle } from 'lucide-react';
+import { CheckCircle, AlertCircle } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { BaseCrudService } from '@/integrations';
 import Header from '@/components/Header';
 
 const MONTHS = [
-  'January GA',
-  'February GA',
-  'March GA',
-  'April GA',
-  'May GA',
-  'June GA',
-  'July GA',
-  'August GA',
-  'September GA',
-  'October GA',
-  'November GA',
-  'December GA'
+  'January',
+  'February',
+  'March',
+  'April',
+  'May',
+  'June',
+  'July',
+  'August',
+  'September',
+  'October',
+  'November',
+  'December'
 ];
 
 export default function AttendancePage() {
+  const currentDate = new Date();
+  const currentMonth = MONTHS[currentDate.getMonth()];
+  const currentYear = currentDate.getFullYear().toString();
+
   const [formData, setFormData] = useState({
-    memberName: '',
+    firstName: '',
+    lastName: '',
     email: '',
-    gaMonth: '',
-    gaYear: new Date().getFullYear().toString()
+    phoneNumber: ''
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
@@ -49,7 +53,7 @@ export default function AttendancePage() {
     setSubmissionError('');
 
     try {
-      if (!formData.memberName || !formData.email || !formData.gaMonth || !formData.gaYear) {
+      if (!formData.firstName || !formData.lastName || !formData.email || !formData.phoneNumber) {
         setSubmissionError('Please fill in all required fields.');
         setIsSubmitting(false);
         return;
@@ -57,11 +61,11 @@ export default function AttendancePage() {
 
       const attendanceRecord = {
         _id: crypto.randomUUID(),
-        fullName: formData.memberName,
+        fullName: `${formData.firstName} ${formData.lastName}`,
         email: formData.email,
-        phoneNumber: '',
+        phoneNumber: formData.phoneNumber,
         occupation: '',
-        reasonForInterest: `General Assembly Attendance - ${formData.gaMonth} ${formData.gaYear}`,
+        reasonForInterest: `General Assembly Attendance - ${currentMonth} ${currentYear}`,
         preferredContactMethod: 'email',
         submissionDate: new Date().toISOString()
       };
@@ -182,64 +186,7 @@ export default function AttendancePage() {
           </div>
         </section>
 
-        {/* Benefits Section */}
-        <section className="py-20">
-          <div className="max-w-[100rem] mx-auto px-6">
-            <div className="text-center mb-16">
-              <h2 className="font-heading text-4xl text-foreground mb-6">Why Track GA Attendance?</h2>
-              <p className="font-paragraph text-xl text-foreground/80 max-w-2xl mx-auto leading-relaxed">
-                Recording your General Assembly attendance helps us recognize active members and strengthen our community.
-              </p>
-            </div>
-            <div className="grid md:grid-cols-3 gap-8">
-              <motion.div 
-                className="text-center"
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6 }}
-                viewport={{ once: true, margin: '-100px' }}
-              >
-                <div className="w-16 h-16 bg-softaccent rounded-full flex items-center justify-center mx-auto mb-6">
-                  <Users className="h-8 w-8 text-cyan-400" />
-                </div>
-                <h3 className="font-heading text-2xl text-foreground mb-4">Member Recognition</h3>
-                <p className="font-paragraph text-foreground/80 leading-relaxed">
-                  Active members are recognized and celebrated for their commitment to the General Assembly.
-                </p>
-              </motion.div>
-              <motion.div 
-                className="text-center"
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.1 }}
-                viewport={{ once: true, margin: '-100px' }}
-              >
-                <div className="w-16 h-16 bg-softaccent rounded-full flex items-center justify-center mx-auto mb-6">
-                  <Calendar className="h-8 w-8 text-cyan-400" />
-                </div>
-                <h3 className="font-heading text-2xl text-foreground mb-4">Monthly Tracking</h3>
-                <p className="font-paragraph text-foreground/80 leading-relaxed">
-                  Track your attendance across all monthly General Assembly meetings throughout the year.
-                </p>
-              </motion.div>
-              <motion.div 
-                className="text-center"
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.2 }}
-                viewport={{ once: true, margin: '-100px' }}
-              >
-                <div className="w-16 h-16 bg-softaccent rounded-full flex items-center justify-center mx-auto mb-6">
-                  <Clock className="h-8 w-8 text-cyan-400" />
-                </div>
-                <h3 className="font-heading text-2xl text-foreground mb-4">Engagement History</h3>
-                <p className="font-paragraph text-foreground/80 leading-relaxed">
-                  Monitor your participation history and stay connected with the JCI Ikeja community.
-                </p>
-              </motion.div>
-            </div>
-          </div>
-        </section>
+
 
         {/* Attendance Form Section */}
         <section className="bg-secondary py-20">
@@ -259,19 +206,36 @@ export default function AttendancePage() {
                   <form onSubmit={handleSubmit} className="space-y-6">
                     <div className="grid md:grid-cols-2 gap-6">
                       <div>
-                        <Label htmlFor="memberName" className="font-paragraph text-foreground mb-2 block">
-                          Full Name *
+                        <Label htmlFor="firstName" className="font-paragraph text-foreground mb-2 block">
+                          First Name *
                         </Label>
                         <Input
-                          id="memberName"
+                          id="firstName"
                           type="text"
-                          value={formData.memberName}
-                          onChange={(e) => handleInputChange('memberName', e.target.value)}
+                          value={formData.firstName}
+                          onChange={(e) => handleInputChange('firstName', e.target.value)}
                           required
                           className="font-paragraph"
-                          placeholder="Enter your full name"
+                          placeholder="Enter your first name"
                         />
                       </div>
+                      <div>
+                        <Label htmlFor="lastName" className="font-paragraph text-foreground mb-2 block">
+                          Last Name *
+                        </Label>
+                        <Input
+                          id="lastName"
+                          type="text"
+                          value={formData.lastName}
+                          onChange={(e) => handleInputChange('lastName', e.target.value)}
+                          required
+                          className="font-paragraph"
+                          placeholder="Enter your last name"
+                        />
+                      </div>
+                    </div>
+
+                    <div className="grid md:grid-cols-2 gap-6">
                       <div>
                         <Label htmlFor="email" className="font-paragraph text-foreground mb-2 block">
                           Email Address *
@@ -286,42 +250,18 @@ export default function AttendancePage() {
                           placeholder="Enter your email address"
                         />
                       </div>
-                    </div>
-
-                    <div className="grid md:grid-cols-2 gap-6">
                       <div>
-                        <Label htmlFor="gaMonth" className="font-paragraph text-foreground mb-2 block">
-                          General Assembly Month *
-                        </Label>
-                        <select
-                          id="gaMonth"
-                          value={formData.gaMonth}
-                          onChange={(e) => handleInputChange('gaMonth', e.target.value)}
-                          required
-                          className="w-full px-3 py-2 border border-bordersubtle rounded-md font-paragraph bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary"
-                        >
-                          <option value="">Select a month</option>
-                          {MONTHS.map((month) => (
-                            <option key={month} value={month}>
-                              {month}
-                            </option>
-                          ))}
-                        </select>
-                      </div>
-                      <div>
-                        <Label htmlFor="gaYear" className="font-paragraph text-foreground mb-2 block">
-                          Year *
+                        <Label htmlFor="phoneNumber" className="font-paragraph text-foreground mb-2 block">
+                          Phone Number *
                         </Label>
                         <Input
-                          id="gaYear"
-                          type="number"
-                          value={formData.gaYear}
-                          onChange={(e) => handleInputChange('gaYear', e.target.value)}
+                          id="phoneNumber"
+                          type="tel"
+                          value={formData.phoneNumber}
+                          onChange={(e) => handleInputChange('phoneNumber', e.target.value)}
                           required
                           className="font-paragraph"
-                          placeholder="Enter year"
-                          min="2020"
-                          max={new Date().getFullYear() + 1}
+                          placeholder="Enter your phone number"
                         />
                       </div>
                     </div>
@@ -337,7 +277,7 @@ export default function AttendancePage() {
 
                     <Button 
                       type="submit" 
-                      disabled={isSubmitting || !formData.memberName || !formData.email || !formData.gaMonth || !formData.gaYear}
+                      disabled={isSubmitting || !formData.firstName || !formData.lastName || !formData.email || !formData.phoneNumber}
                       className="w-full bg-buttonbackground text-buttonforeground hover:bg-buttonbackground/90 py-3"
                     >
                       {isSubmitting ? 'Recording Attendance...' : 'Record Attendance'}
