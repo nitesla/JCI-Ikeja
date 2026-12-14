@@ -51,9 +51,6 @@ export default function Header() {
               <Link to="/attendance" className="block px-4 py-2 hover:bg-primary-foreground/90 font-paragraph text-sm transition-colors">
                 Attendance
               </Link>
-              <Link to="/join" className="block px-4 py-2 hover:bg-primary-foreground/90 font-paragraph text-sm transition-colors">
-                Join Membership
-              </Link>
             </div>
           </div>
         </div>
@@ -150,16 +147,6 @@ export default function Header() {
                       className="text-primary-foreground/80 hover:text-primary-foreground font-paragraph text-sm transition-colors"
                     >
                       Attendance
-                    </Link>
-                    <Link 
-                      to="/join" 
-                      onClick={() => {
-                        setIsMobileMenuOpen(false);
-                        setIsMembershipOpen(false);
-                      }}
-                      className="text-primary-foreground/80 hover:text-primary-foreground font-paragraph text-sm transition-colors"
-                    >
-                      Join Membership
                     </Link>
                   </div>
                 )}
