@@ -1,15 +1,15 @@
-import Header from '@/components/Header';
+import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
-import { NewMemberInterests } from '@/entities';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { CheckCircle, Users, Heart, Target } from 'lucide-react';
 import { BaseCrudService } from '@/integrations';
-import { CheckCircle, Heart, Target, Users } from 'lucide-react';
-import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { NewMemberInterests } from '@/entities';
+import Header from '@/components/Header';
 
 export default function JoinPage() {
   const [formData, setFormData] = useState({
