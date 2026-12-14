@@ -194,7 +194,7 @@ export default function AttendancePage() {
             <div className="max-w-2xl mx-auto">
               <div className="text-center mb-12">
                 <h2 className="font-heading text-4xl text-secondary-foreground mb-6">
-                  Record Your GA Attendance
+                  Record Your {currentMonth} General Assembly Attendance
                 </h2>
                 <p className="font-paragraph text-lg text-secondary-foreground/80 leading-relaxed">
                   Fill out the form below to record your attendance at a JCI Ikeja General Assembly meeting.
