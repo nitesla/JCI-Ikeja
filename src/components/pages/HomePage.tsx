@@ -317,7 +317,7 @@ export default function HomePage() {
             >
               <div className="w-80 h-96 rounded-lg overflow-hidden">
                 <Image
-                  src="https://static.wixstatic.com/media/eafe55_f8adaa239fcb4c018cfe974cef66844a~mv2.png"
+                  src="https://static.wixstatic.com/media/eafe55_141e1362192b43dca16d6891fb790acc~mv2.jpeg"
                   alt="Local Organization President"
                   width={320}
                   className="w-full h-full object-cover"
