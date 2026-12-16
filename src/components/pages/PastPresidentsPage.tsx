@@ -13,7 +13,12 @@ export default function PastPresidentsPage() {
     const loadPresidents = async () => {
       try {
         const result = await BaseCrudService.getAll<PastPresidents>('pastpresidents');
-        setPresidents(result.items || []);
+        const sortedPresidents = (result.items || []).sort((a, b) => {
+          const yearA = a.yearOfPresidency || 0;
+          const yearB = b.yearOfPresidency || 0;
+          return yearB - yearA;
+        });
+        setPresidents(sortedPresidents);
       } catch (error) {
         console.error('Error loading past presidents:', error);
       } finally {

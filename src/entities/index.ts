@@ -161,10 +161,6 @@ export interface PastPresidents {
   presidentName?: string;
   /** @wixFieldType number */
   yearOfPresidency?: number;
-  /** @wixFieldType text */
-  shortDescription?: string;
-  /** @wixFieldType date */
-  birthDate?: Date | string;
 }
 
 
