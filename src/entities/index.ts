@@ -100,6 +100,35 @@ export interface GeneralAssemblyAttendance {
 
 
 /**
+ * Collection ID: guestattendance
+ * Interface for GuestAttendance
+ */
+export interface GuestAttendance {
+  _id: string;
+  _createdDate?: Date;
+  _updatedDate?: Date;
+  /** @wixFieldType text */
+  fullName?: string;
+  /** @wixFieldType text */
+  email?: string;
+  /** @wixFieldType text */
+  phoneNumber?: string;
+  /** @wixFieldType date */
+  birthday?: Date | string;
+  /** @wixFieldType text */
+  occupationBusiness?: string;
+  /** @wixFieldType text */
+  localGovernment?: string;
+  /** @wixFieldType boolean */
+  wantsToJoinJci?: boolean;
+  /** @wixFieldType text */
+  observationsComments?: string;
+  /** @wixFieldType datetime */
+  attendanceDate?: Date | string;
+}
+
+
+/**
  * Collection ID: newmemberinterests
  * Interface for NewMemberInterests
  */

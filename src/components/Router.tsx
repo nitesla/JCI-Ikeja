@@ -13,6 +13,8 @@ import NewsletterPage from '@/components/pages/NewsletterPage';
 import JoinPage from '@/components/pages/JoinPage';
 import DuesPage from '@/components/pages/DuesPage';
 import AttendancePage from '@/components/pages/AttendancePage';
+import MembersAttendancePage from '@/components/pages/MembersAttendancePage';
+import GuestAttendancePage from '@/components/pages/GuestAttendancePage';
 
 // Layout component that includes ScrollToTop
 function Layout() {
@@ -73,6 +75,14 @@ const router = createBrowserRouter([
       {
         path: "attendance",
         element: <AttendancePage />,
+      },
+      {
+        path: "members-attendance",
+        element: <MembersAttendancePage />,
+      },
+      {
+        path: "guest-attendance",
+        element: <GuestAttendancePage />,
       },
       {
         path: "*",

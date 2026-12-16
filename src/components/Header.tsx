@@ -62,12 +62,12 @@ export default function Header() {
               General Assembly
               <ChevronDown className="h-4 w-4" />
             </button>
-            <div className="absolute left-0 mt-0 w-48 bg-primary-foreground text-primary rounded-md shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 py-2 z-[9999]">
-              {/* <Link to="/dues" className="block px-4 py-2 hover:bg-primary-foreground/90 font-paragraph text-sm transition-colors">
-                Annual Dues
-              </Link> */}
-              <Link to="/attendance" className="block px-4 py-2 hover:bg-primary-foreground/90 font-paragraph text-sm transition-colors">
-                Attendance
+            <div className="absolute left-0 mt-0 w-56 bg-primary-foreground text-primary rounded-md shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 py-2 z-[9999]">
+              <Link to="/members-attendance" className="block px-4 py-2 hover:bg-primary-foreground/90 font-paragraph text-sm transition-colors">
+                Members Attendance
+              </Link>
+              <Link to="/guest-attendance" className="block px-4 py-2 hover:bg-primary-foreground/90 font-paragraph text-sm transition-colors">
+                Guest Attendance
               </Link>
             </div>
           </div>
@@ -182,25 +182,25 @@ export default function Header() {
                 </button>
                 {isMembershipOpen && (
                   <div className="flex flex-col space-y-3 mt-3 pl-4 border-l border-primary-foreground/20">
-                    {/* <Link 
-                      to="/dues" 
-                      onClick={() => {
-                        setIsMobileMenuOpen(false);
-                        setIsMembershipOpen(false);
-                      }}
-                      className="text-primary-foreground/80 hover:text-primary-foreground font-paragraph text-sm transition-colors"
-                    >
-                      Annual Dues
-                    </Link> */}
                     <Link 
-                      to="/attendance" 
+                      to="/members-attendance" 
                       onClick={() => {
                         setIsMobileMenuOpen(false);
                         setIsMembershipOpen(false);
                       }}
                       className="text-primary-foreground/80 hover:text-primary-foreground font-paragraph text-sm transition-colors"
                     >
-                      Attendance
+                      Members Attendance
+                    </Link>
+                    <Link 
+                      to="/guest-attendance" 
+                      onClick={() => {
+                        setIsMobileMenuOpen(false);
+                        setIsMembershipOpen(false);
+                      }}
+                      className="text-primary-foreground/80 hover:text-primary-foreground font-paragraph text-sm transition-colors"
+                    >
+                      Guest Attendance
                     </Link>
                   </div>
                 )}
