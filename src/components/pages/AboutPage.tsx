@@ -28,8 +28,8 @@ export default function AboutPage() {
             </div>
             <div className="relative">
               <Image 
-                src="https://static.wixstatic.com/media/eafe55_72f9aaf32ced4cf888964c0edf963b46~mv2.jpg"
-                alt="Historical photo of JCI Ikeja Local Organization founding"
+                src="https://static.wixstatic.com/media/eafe55_57fbfac9a2e947f298a0c59f9c9e04f9~mv2.jpg"
+                alt="JCI Ikeja team photo"
                 width={600}
                 className="w-full h-96 object-cover rounded-lg"
               />
