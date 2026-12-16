@@ -145,3 +145,45 @@ export interface Newsletters {
   /** @wixFieldType number */
   issueNumber?: number;
 }
+
+
+/**
+ * Collection ID: pastpresidents
+ * Interface for PastPresidents
+ */
+export interface PastPresidents {
+  _id: string;
+  _createdDate?: Date;
+  _updatedDate?: Date;
+  /** @wixFieldType image - Contains image URL, render with <Image> component, NOT as text */
+  portraitPicture?: string;
+  /** @wixFieldType text */
+  presidentName?: string;
+  /** @wixFieldType number */
+  yearOfPresidency?: number;
+  /** @wixFieldType text */
+  shortDescription?: string;
+  /** @wixFieldType date */
+  birthDate?: Date | string;
+}
+
+
+/**
+ * Collection ID: senators
+ * Interface for Senators
+ */
+export interface Senators {
+  _id: string;
+  _createdDate?: Date;
+  _updatedDate?: Date;
+  /** @wixFieldType text */
+  name?: string;
+  /** @wixFieldType image - Contains image URL, render with <Image> component, NOT as text */
+  portrait?: string;
+  /** @wixFieldType text */
+  politicalParty?: string;
+  /** @wixFieldType text */
+  stateRepresented?: string;
+  /** @wixFieldType url */
+  biographyUrl?: string;
+}

@@ -7,6 +7,8 @@ import AboutPage from '@/components/pages/AboutPage';
 import BoardPage from '@/components/pages/BoardPage';
 import GalleryPage from '@/components/pages/GalleryPage';
 import EventsPage from '@/components/pages/EventsPage';
+import PastPresidentsPage from '@/components/pages/PastPresidentsPage';
+import SenatorsPage from '@/components/pages/SenatorsPage';
 import NewsletterPage from '@/components/pages/NewsletterPage';
 import JoinPage from '@/components/pages/JoinPage';
 import DuesPage from '@/components/pages/DuesPage';
@@ -47,6 +49,14 @@ const router = createBrowserRouter([
       {
         path: "events",
         element: <EventsPage />,
+      },
+      {
+        path: "past-presidents",
+        element: <PastPresidentsPage />,
+      },
+      {
+        path: "senators",
+        element: <SenatorsPage />,
       },
       {
         path: "newsletter",

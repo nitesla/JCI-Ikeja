@@ -8,6 +8,7 @@ import { Menu, ChevronDown } from 'lucide-react';
 export default function Header() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isMembershipOpen, setIsMembershipOpen] = useState(false);
+  const [isHallOfFameOpen, setIsHallOfFameOpen] = useState(false);
 
   return (
     <nav className="w-full px-4 md:px-6 py-4 flex justify-between items-center bg-primary shadow-lg z-[9999]">
@@ -34,6 +35,23 @@ export default function Header() {
           <Link to="/events" className="text-primary-foreground/80 hover:text-primary-foreground font-paragraph text-sm transition-colors">
             Events
           </Link>
+          
+          {/* Hall of Fame Dropdown */}
+          <div className="relative group">
+            <button className="text-primary-foreground/80 hover:text-primary-foreground font-paragraph text-sm transition-colors flex items-center gap-1">
+              Hall of Fame
+              <ChevronDown className="h-4 w-4" />
+            </button>
+            <div className="absolute left-0 mt-0 w-48 bg-primary-foreground text-primary rounded-md shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 py-2 z-[9999]">
+              <Link to="/past-presidents" className="block px-4 py-2 hover:bg-primary-foreground/90 font-paragraph text-sm transition-colors">
+                Past Presidents
+              </Link>
+              <Link to="/senators" className="block px-4 py-2 hover:bg-primary-foreground/90 font-paragraph text-sm transition-colors">
+                Senators
+              </Link>
+            </div>
+          </div>
+          
           <Link to="/newsletter" className="text-primary-foreground/80 hover:text-primary-foreground font-paragraph text-sm transition-colors">
             Newsletter
           </Link>
@@ -109,6 +127,42 @@ export default function Header() {
               >
                 Events
               </Link>
+              
+              {/* Mobile Hall of Fame Section */}
+              <div className="border-t border-primary-foreground/20 pt-6">
+                <button 
+                  onClick={() => setIsHallOfFameOpen(!isHallOfFameOpen)}
+                  className="text-primary-foreground/90 hover:text-primary-foreground font-paragraph text-base transition-colors flex items-center gap-2 w-full"
+                >
+                  Hall of Fame
+                  <ChevronDown className={`h-4 w-4 transition-transform ${isHallOfFameOpen ? 'rotate-180' : ''}`} />
+                </button>
+                {isHallOfFameOpen && (
+                  <div className="flex flex-col space-y-3 mt-3 pl-4 border-l border-primary-foreground/20">
+                    <Link 
+                      to="/past-presidents" 
+                      onClick={() => {
+                        setIsMobileMenuOpen(false);
+                        setIsHallOfFameOpen(false);
+                      }}
+                      className="text-primary-foreground/80 hover:text-primary-foreground font-paragraph text-sm transition-colors"
+                    >
+                      Past Presidents
+                    </Link>
+                    <Link 
+                      to="/senators" 
+                      onClick={() => {
+                        setIsMobileMenuOpen(false);
+                        setIsHallOfFameOpen(false);
+                      }}
+                      className="text-primary-foreground/80 hover:text-primary-foreground font-paragraph text-sm transition-colors"
+                    >
+                      Senators
+                    </Link>
+                  </div>
+                )}
+              </div>
+              
               <Link 
                 to="/newsletter" 
                 onClick={() => setIsMobileMenuOpen(false)}
