@@ -129,7 +129,7 @@ export default function Header() {
               </Link>
               
               {/* Mobile Hall of Fame Section */}
-              <div className="border-t border-primary-foreground/20 pt-6">
+              <div>
                 <button 
                   onClick={() => setIsHallOfFameOpen(!isHallOfFameOpen)}
                   className="text-primary-foreground/90 hover:text-primary-foreground font-paragraph text-base transition-colors flex items-center gap-2 w-full"
@@ -172,7 +172,7 @@ export default function Header() {
               </Link>
               
               {/* Mobile Membership Section */}
-              <div className="border-t border-primary-foreground/20 pt-6">
+              <div>
                 <button 
                   onClick={() => setIsMembershipOpen(!isMembershipOpen)}
                   className="text-primary-foreground/90 hover:text-primary-foreground font-paragraph text-base transition-colors flex items-center gap-2 w-full"

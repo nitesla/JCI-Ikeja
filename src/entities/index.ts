@@ -176,10 +176,6 @@ export interface Senators {
   name?: string;
   /** @wixFieldType image - Contains image URL, render with <Image> component, NOT as text */
   portrait?: string;
-  /** @wixFieldType text */
-  politicalParty?: string;
-  /** @wixFieldType text */
-  stateRepresented?: string;
   /** @wixFieldType url */
   biographyUrl?: string;
 }
