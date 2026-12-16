@@ -56,10 +56,10 @@ export default function Header() {
             Newsletter
           </Link>
           
-          {/* Membership Dropdown */}
+          {/* General Assembly Dropdown */}
           <div className="relative group">
             <button className="text-primary-foreground/80 hover:text-primary-foreground font-paragraph text-sm transition-colors flex items-center gap-1">
-              Membership
+              General Assembly
               <ChevronDown className="h-4 w-4" />
             </button>
             <div className="absolute left-0 mt-0 w-48 bg-primary-foreground text-primary rounded-md shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 py-2 z-[9999]">
@@ -171,13 +171,13 @@ export default function Header() {
                 Newsletter
               </Link>
               
-              {/* Mobile Membership Section */}
+              {/* Mobile General Assembly Section */}
               <div>
                 <button 
                   onClick={() => setIsMembershipOpen(!isMembershipOpen)}
                   className="text-primary-foreground/90 hover:text-primary-foreground font-paragraph text-base transition-colors flex items-center gap-2 w-full"
                 >
-                  Membership
+                  General Assembly
                   <ChevronDown className={`h-4 w-4 transition-transform ${isMembershipOpen ? 'rotate-180' : ''}`} />
                 </button>
                 {isMembershipOpen && (
