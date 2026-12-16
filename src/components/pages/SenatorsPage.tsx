@@ -29,10 +29,12 @@ export default function SenatorsPage() {
       <Header />
       <main className="min-h-screen bg-background">
         <div className="max-w-[100rem] mx-auto px-4 py-16">
-          <h1 className="font-heading text-6xl mb-4 text-primary">Senators</h1>
-          <p className="font-paragraph text-lg text-secondary-foreground mb-12">
-            Meet our distinguished senators
-          </p>
+          <div className="text-center mb-12">
+            <h1 className="font-heading text-6xl mb-4 text-primary">Senators</h1>
+            <p className="font-paragraph text-lg text-secondary-foreground">
+              Meet our distinguished senators
+            </p>
+          </div>
 
           {isLoading ? (
             <div className="flex justify-center items-center min-h-96">
