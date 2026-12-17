@@ -4,6 +4,7 @@ import { Senators } from '@/entities/index';
 import { Image } from '@/components/ui/image';
 import { LoadingSpinner } from '@/components/ui/loading-spinner';
 import Header from '@/components/Header';
+import Footer from '@/components/Footer';
 
 export default function SenatorsPage() {
   const [senators, setSenators] = useState<Senators[]>([]);

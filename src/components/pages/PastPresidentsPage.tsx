@@ -4,6 +4,7 @@ import { PastPresidents } from '@/entities/index';
 import { Image } from '@/components/ui/image';
 import { LoadingSpinner } from '@/components/ui/loading-spinner';
 import Header from '@/components/Header';
+import Footer from '@/components/Footer';
 
 export default function PastPresidentsPage() {
   const [presidents, setPresidents] = useState<PastPresidents[]>([]);
@@ -83,6 +84,7 @@ export default function PastPresidentsPage() {
           )}
         </div>
       </main>
+      <Footer />
     </>
   );
 }
