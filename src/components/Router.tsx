@@ -2,6 +2,8 @@ import { MemberProvider } from '@/integrations';
 import { createBrowserRouter, RouterProvider, Navigate, Outlet } from 'react-router-dom';
 import { ScrollToTop } from '@/lib/scroll-to-top';
 import ErrorPage from '@/integrations/errorHandlers/ErrorPage';
+
+// Lazy load page components
 import HomePage from './pages/HomePage';
 import AboutPage from './pages/AboutPage';
 import BoardPage from './pages/BoardPage';

@@ -53,13 +53,14 @@ export default function DuesPage() {
         status: 'pending'
       };
 
+      // Store payment record in newmemberinterests collection with payment context
       await BaseCrudService.create('newmemberinterests', {
         _id: paymentRecord._id,
         fullName: formData.memberName,
         email: formData.email,
         phoneNumber: '',
-        occupation: '',
-        reasonForInterest: `Annual Dues Payment - ${formData.membershipYear} - ₦${parseInt(formData.amount).toLocaleString()} via ${formData.paymentMethod}`,
+        occupation: `Annual Dues Payment - ${formData.membershipYear}`,
+        reasonForInterest: `Payment Method: ${formData.paymentMethod} | Amount: ₦${parseInt(formData.amount).toLocaleString()}`,
         preferredContactMethod: 'email',
         submissionDate: new Date().toISOString()
       });
