@@ -190,7 +190,7 @@ export default function AboutPage() {
       </section>
 
       {/* Footer */}
-      <Footer>
+      <Footer />
       </div>
     </div>
   );

@@ -183,7 +183,7 @@ export default function BoardPage() {
       </section>
 
       {/* Footer */}
-      <Footer>
+      <Footer />
       </div>
     </div>
   );
