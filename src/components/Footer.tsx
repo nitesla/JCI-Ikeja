@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { Instagram, Linkedin } from 'lucide-react';
+import { Image } from '@/components/ui/image';
 
 export default function Footer() {
   return (
@@ -65,23 +66,31 @@ export default function Footer() {
                 href="https://x.com/jciikeja"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-primary-foreground/80 hover:text-primary-foreground transition-colors"
+                className="hover:opacity-80 transition-opacity"
                 aria-label="X"
               >
-                <svg className="h-6 w-6 fill-current" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24h-6.657l-5.207-6.807-5.967 6.807H2.882l7.432-8.49H1.227l5.051-5.773h6.002l4.882 6.817 5.541-6.807zM11.6 19.773h2.221L5.5 5.471H3.16l8.44 14.302z"/>
-                </svg>
+                <Image 
+                  src="https://static.wixstatic.com/media/eafe55_39ab1a643050488c88af209f17da69ff~mv2.jpg"
+                  alt="X Logo"
+                  width={24}
+                  height={24}
+                  className="h-6 w-6"
+                />
               </a>
               <a
                 href="https://www.tiktok.com/@jciikeja"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-primary-foreground/80 hover:text-primary-foreground transition-colors"
+                className="hover:opacity-80 transition-opacity"
                 aria-label="TikTok"
               >
-                <svg className="h-6 w-6 fill-current" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M19.498 3.094c1.355 0 2.482-1.084 2.482-2.498S20.853 0 19.498 0s-2.482 1.084-2.482 2.498 1.127 2.498 2.482 2.498zm-10.281 13.276c-3.641 0-6.961 3.02-6.961 6.734 0 3.714 3.32 6.734 6.961 6.734 3.64 0 6.961-3.02 6.961-6.734 0-3.714-3.32-6.734-6.961-6.734zm11.52-5.981c.503 1.547 1.243 3.094 2.482 4.141v7.141c0 1.355-1.127 2.498-2.482 2.498h-17.036c-1.355 0-2.482-1.143-2.482-2.498v-17.036c0-1.355 1.127-2.498 2.482-2.498h17.036c1.355 0 2.482 1.143 2.482 2.498v7.754z"/>
-                </svg>
+                <Image 
+                  src="https://static.wixstatic.com/media/eafe55_02937613dbc646e98c33dd1d549f62ee~mv2.png"
+                  alt="TikTok Logo"
+                  width={24}
+                  height={24}
+                  className="h-6 w-6"
+                />
               </a>
             </div>
           </div>
