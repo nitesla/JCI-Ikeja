@@ -89,6 +89,7 @@ export default function SenatorsPage() {
           )}
         </div>
       </main>
+      <Footer />
     </>
   );
 }
