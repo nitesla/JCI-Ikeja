@@ -2,19 +2,19 @@ import { MemberProvider } from '@/integrations';
 import { createBrowserRouter, RouterProvider, Navigate, Outlet } from 'react-router-dom';
 import { ScrollToTop } from '@/lib/scroll-to-top';
 import ErrorPage from '@/integrations/errorHandlers/ErrorPage';
-import HomePage from '@/components/pages/HomePage';
-import AboutPage from '@/components/pages/AboutPage';
-import BoardPage from '@/components/pages/BoardPage';
-import GalleryPage from '@/components/pages/GalleryPage';
-import EventsPage from '@/components/pages/EventsPage';
-import PastPresidentsPage from '@/components/pages/PastPresidentsPage';
-import SenatorsPage from '@/components/pages/SenatorsPage';
-import NewsletterPage from '@/components/pages/NewsletterPage';
-import JoinPage from '@/components/pages/JoinPage';
-import DuesPage from '@/components/pages/DuesPage';
-import AttendancePage from '@/components/pages/AttendancePage';
-import MembersAttendancePage from '@/components/pages/MembersAttendancePage';
-import GuestAttendancePage from '@/components/pages/GuestAttendancePage';
+import HomePage from './pages/HomePage';
+import AboutPage from './pages/AboutPage';
+import BoardPage from './pages/BoardPage';
+import GalleryPage from './pages/GalleryPage';
+import EventsPage from './pages/EventsPage';
+import PastPresidentsPage from './pages/PastPresidentsPage';
+import SenatorsPage from './pages/SenatorsPage';
+import NewsletterPage from './pages/NewsletterPage';
+import JoinPage from './pages/JoinPage';
+import DuesPage from './pages/DuesPage';
+import AttendancePage from './pages/AttendancePage';
+import MembersAttendancePage from './pages/MembersAttendancePage';
+import GuestAttendancePage from './pages/GuestAttendancePage';
 
 // Layout component that includes ScrollToTop
 function Layout() {
