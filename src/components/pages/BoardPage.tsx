@@ -17,7 +17,13 @@ export default function BoardPage() {
     const fetchBoardMembers = async () => {
       try {
         const { items } = await BaseCrudService.getAll<BoardofDirectors>('boardofdirectors');
-        setBoardMembers(items);
+        // Sort by sortId in ascending order
+        const sortedItems = items.sort((a, b) => {
+          const sortIdA = a.sortId ?? Infinity;
+          const sortIdB = b.sortId ?? Infinity;
+          return sortIdA - sortIdB;
+        });
+        setBoardMembers(sortedItems);
       } catch (error) {
         console.error('Error fetching board members:', error);
       } finally {
