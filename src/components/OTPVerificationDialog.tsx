@@ -55,7 +55,7 @@ export default function OTPVerificationDialog({
 
   return (
     <Dialog open={isOpen} onOpenChange={handleClose}>
-      <DialogContent className="sm:max-w-md">
+      <DialogContent className="w-[90vw] max-w-md sm:w-full">
         <DialogHeader>
           <DialogTitle className="font-heading text-2xl">Verify Your Attendance</DialogTitle>
           <DialogDescription className="font-paragraph text-base">
