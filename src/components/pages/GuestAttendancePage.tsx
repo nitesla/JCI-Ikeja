@@ -11,6 +11,8 @@ import { BaseCrudService } from '@/integrations';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { Image } from '@/components/ui/image';
+import OTPVerificationDialog from '@/components/OTPVerificationDialog';
+import { verifyOTP } from '@/lib/otp-service';
 
 const MONTHS = [
   'January',
@@ -45,6 +47,8 @@ export default function GuestAttendancePage() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [submissionError, setSubmissionError] = useState('');
+  const [showOTPDialog, setShowOTPDialog] = useState(false);
+  const [pendingAttendanceRecord, setPendingAttendanceRecord] = useState<any>(null);
 
   const handleInputChange = (field: string, value: string | boolean) => {
     setFormData(prev => ({
@@ -99,6 +103,7 @@ export default function GuestAttendancePage() {
         return;
       }
 
+      // All validations passed, prepare attendance record and show OTP dialog
       const attendanceRecord = {
         _id: crypto.randomUUID(),
         fullName: formData.fullName,
@@ -112,13 +117,33 @@ export default function GuestAttendancePage() {
         attendanceDate: new Date()
       };
 
-      await BaseCrudService.create('guestattendance', attendanceRecord);
-      setIsSubmitted(true);
-    } catch (error) {
-      console.error('Error recording guest attendance:', error);
-      setSubmissionError('There was an error recording your attendance. Please try again or contact support.');
-    } finally {
+      setPendingAttendanceRecord(attendanceRecord);
+      setShowOTPDialog(true);
       setIsSubmitting(false);
+    } catch (error) {
+      console.error('Error validating guest attendance:', error);
+      setSubmissionError('There was an error processing your request. Please try again or contact support.');
+      setIsSubmitting(false);
+    }
+  };
+
+  const handleOTPVerify = async (otp: string): Promise<boolean> => {
+    try {
+      const isValid = await verifyOTP(otp);
+      
+      if (isValid && pendingAttendanceRecord) {
+        // OTP is valid, save the attendance record
+        await BaseCrudService.create('guestattendance', pendingAttendanceRecord);
+        setShowOTPDialog(false);
+        setPendingAttendanceRecord(null);
+        setIsSubmitted(true);
+        return true;
+      }
+      
+      return false;
+    } catch (error) {
+      console.error('Error during OTP verification:', error);
+      return false;
     }
   };
 
@@ -358,6 +383,17 @@ export default function GuestAttendancePage() {
 
         {/* Footer */}
         <Footer />
+
+        {/* OTP Verification Dialog */}
+        <OTPVerificationDialog
+          isOpen={showOTPDialog}
+          onClose={() => {
+            setShowOTPDialog(false);
+            setPendingAttendanceRecord(null);
+          }}
+          onVerify={handleOTPVerify}
+          currentMonth={currentMonth}
+        />
       </div>
     </div>
   );

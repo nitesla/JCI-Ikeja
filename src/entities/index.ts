@@ -129,6 +129,29 @@ export interface GuestAttendance {
 
 
 /**
+ * Collection ID: monthlyotps
+ * Interface for MonthlyOTPs
+ */
+export interface MonthlyOTPs {
+  _id: string;
+  _createdDate?: Date;
+  _updatedDate?: Date;
+  /** @wixFieldType date */
+  monthYear?: Date | string;
+  /** @wixFieldType text */
+  otpCode?: string;
+  /** @wixFieldType datetime */
+  validUntil?: Date | string;
+  /** @wixFieldType boolean */
+  isActive?: boolean;
+  /** @wixFieldType text */
+  lastUpdatedBy?: string;
+  /** @wixFieldType datetime */
+  lastUpdatedDate?: Date | string;
+}
+
+
+/**
  * Collection ID: newmemberinterests
  * Interface for NewMemberInterests
  */
